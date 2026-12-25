@@ -30,6 +30,7 @@
   --font-size-text: clamp(1rem, 0.9rem + 0.4vw, 1.3rem);
   --font-size-button: 1.1rem;
   --font-size-card-title: 1.3rem;
+  --font-size-card-text: 1rem;
   --font-size-section-title: clamp(1.5rem, 1.2rem + 1vw, 2rem);
   --line-height-text: 1.5;
   --line-height-title: 1.2;
@@ -50,7 +51,7 @@
   --border-thin: 1px;
   --card-frame-width: 20px;
   --card-width: min(400px, 100%);
-  --card-height: 660px;
+  --card-height: 550px;
   --summary-lines: 5;
   --title-lines: 2;
   --content-width: min(1400px, 90vw);

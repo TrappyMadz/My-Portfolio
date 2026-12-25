@@ -10,6 +10,7 @@ const props = withDefaults(
     type?: 'button' | 'submit'
     active?: boolean
     disabled?: boolean
+    small?: boolean
   }>(),
   { variant: 'light', type: 'button' },
 )
@@ -27,7 +28,7 @@ function onClick() {
 <template>
   <a
     v-if="href"
-    :class="['button', variant]"
+    :class="['button', variant, { small }]"
     :href="href"
     target="_blank"
     rel="noopener noreferrer"
@@ -36,7 +37,7 @@ function onClick() {
   </a>
   <button
     v-else
-    :class="['button', variant, { active }]"
+    :class="['button', variant, { active, small }]"
     :type="type"
     :disabled="disabled"
     @click="onClick"
@@ -58,6 +59,11 @@ function onClick() {
   text-decoration: none;
   text-align: center;
   cursor: pointer;
+}
+
+.small {
+  padding: var(--space-xs) var(--space-s);
+  font-size: var(--font-size-small);
 }
 
 .button:hover:not(:disabled) {

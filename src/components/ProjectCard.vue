@@ -1,6 +1,5 @@
 <script setup lang="ts">
 import { MAIN_SKILLS_COUNT, type Project } from '@/data/Projects'
-import Chip from './Chip.vue'
 import MyButton from './MyButton.vue'
 
 defineProps<{
@@ -16,19 +15,17 @@ defineProps<{
       <span v-else class="placeholder">> {{ project.skills[0]?.name }}</span>
     </div>
     <p class="summary block">{{ project.summary }}</p>
-    <div class="skills">
-      <p>Compétences principales :</p>
-      <div class="chips">
-        <Chip
-          v-for="skill in project.skills.slice(0, MAIN_SKILLS_COUNT)"
-          :key="skill.name"
-          :text="skill.name"
-        ></Chip>
-      </div>
-    </div>
+    <p class="skills">
+      {{
+        project.skills
+          .slice(0, MAIN_SKILLS_COUNT)
+          .map((skill) => skill.name)
+          .join(' | ')
+      }}
+    </p>
     <div v-if="project.code || project.demo" class="links">
-      <MyButton v-if="project.code" text="Code" :href="project.code"></MyButton>
-      <MyButton v-if="project.demo" text="Voir le projet" :href="project.demo"></MyButton>
+      <MyButton v-if="project.code" text="Code" :href="project.code" small></MyButton>
+      <MyButton v-if="project.demo" text="Voir le projet" :href="project.demo" small></MyButton>
     </div>
   </article>
 </template>
@@ -41,7 +38,7 @@ defineProps<{
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: var(--space-m);
+  gap: var(--space-s);
   background-color: var(--color-card);
   border: var(--card-frame-width) outset var(--color-frame);
   border-radius: var(--radius);
@@ -65,7 +62,7 @@ defineProps<{
 
 .title {
   min-height: calc(var(--title-lines) * var(--line-height-title) * 1em + 2 * var(--space-xs));
-  margin-top: var(--space-m);
+  margin-top: var(--space-s);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -104,6 +101,7 @@ defineProps<{
   -webkit-line-clamp: var(--summary-lines);
   line-clamp: var(--summary-lines);
   overflow: hidden;
+  font-size: var(--font-size-card-text);
   line-height: var(--line-height-text);
 }
 
@@ -111,13 +109,6 @@ defineProps<{
   text-align: center;
 }
 
-.chips {
-  margin-top: var(--space-xs);
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: var(--space-s);
-}
 .links {
   display: flex;
   flex-wrap: wrap;
