@@ -101,6 +101,7 @@ defineProps<{
   -webkit-line-clamp: var(--summary-lines);
   line-clamp: var(--summary-lines);
   overflow: hidden;
+  text-align: left;
   font-size: var(--font-size-card-text);
   line-height: var(--line-height-text);
 }

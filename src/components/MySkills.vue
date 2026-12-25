@@ -1,7 +1,8 @@
 <script setup lang="ts">
 import { Projects } from '@/data/Projects'
 import { Skills, Type, type Skill } from '@/data/Skills'
-import { computed, ref, shallowRef } from 'vue'
+import { scrollToSection } from '@/utils/scroll'
+import { computed, nextTick, ref, shallowRef } from 'vue'
 import Chip from './Chip.vue'
 import MyButton from './MyButton.vue'
 import ProjectList from './ProjectList.vue'
@@ -26,8 +27,10 @@ function selectType(type: string) {
   selectedSkill.value = null
 }
 
-function toggleSkill(skill: Skill) {
-  selectedSkill.value = selectedSkill.value === skill ? null : skill
+async function showSkill(skill: Skill | null) {
+  selectedSkill.value = skill
+  await nextTick()
+  scrollToSection('myskills')
 }
 </script>
 
@@ -43,26 +46,23 @@ function toggleSkill(skill: Skill) {
         @click="selectType(label)"
       ></MyButton>
     </nav>
-    <div class="content">
+    <div v-if="selectedSkill" class="panel results">
+      <MyButton text="Retour aux compétences" small @click="showSkill(null)"></MyButton>
+      <h3>Projets avec {{ selectedSkill.name }} ({{ skillProjects.length }})</h3>
+      <ProjectList :projects="skillProjects"></ProjectList>
+    </div>
+    <div v-else class="panel chips">
       <template v-for="{ skill, count } in filteredSkills" :key="skill.name">
         <Chip
           v-if="count"
           :text="`${skill.name} (${count})`"
           clickable
-          :active="selectedSkill === skill"
-          @click="toggleSkill(skill)"
+          @click="showSkill(skill)"
         ></Chip>
         <Chip v-else :text="skill.name"></Chip>
       </template>
     </div>
-    <p v-if="!selectedSkill" class="hint">
-      Clique sur une compétence pour voir ses projets.
-    </p>
-  </div>
-
-  <div v-if="selectedSkill" class="results">
-    <h3>Projets avec {{ selectedSkill.name }} ({{ skillProjects.length }})</h3>
-    <ProjectList :projects="skillProjects"></ProjectList>
+    <p v-if="!selectedSkill" class="hint">Clique sur une compétence pour voir ses projets.</p>
   </div>
 </template>
 
@@ -76,16 +76,27 @@ function toggleSkill(skill: Skill) {
   flex-wrap: wrap;
 }
 
-.content {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(var(--chip-min-width), 1fr));
-  gap: var(--space-m);
+.panel {
   padding: var(--space-m);
   border: var(--border-thin) solid var(--color-accent);
 }
 
-.content .chip {
+.chips {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(var(--chip-min-width), 1fr));
+  gap: var(--space-m);
+}
+
+.chips .chip {
   padding: var(--space-s);
+}
+
+.results {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-m);
+  text-align: center;
 }
 
 .hint {
@@ -94,17 +105,9 @@ function toggleSkill(skill: Skill) {
   text-align: center;
 }
 
-.results {
-  width: 100%;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: var(--space-m);
-  margin-top: var(--space-m);
-}
-
-.results > p,
-.results > h3 {
-  text-align: center;
+@media (max-width: 768px) {
+  .results {
+    padding: var(--space-m) 0;
+  }
 }
 </style>

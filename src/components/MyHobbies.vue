@@ -10,7 +10,15 @@ interface HobbyCard {
   z: number
 }
 
-const cards = ref<HobbyCard[]>([
+const isMobile = window.matchMedia('(max-width: 768px)').matches
+
+const mobilePositions = [
+  { x: 0.1, y: 0.02 },
+  { x: 0.9, y: 0.5 },
+  { x: 0.3, y: 0.98 },
+]
+
+const defaultCards: HobbyCard[] = [
   { id: 1, title: 'Jeux de société', desc: 'En équipe', x: 0.05, y: 0.15, z: 1 },
   { id: 2, title: 'Jeux vidéo', desc: 'Stratégie et réflexion', x: 0.5, y: 0.3, z: 2 },
   {
@@ -21,7 +29,11 @@ const cards = ref<HobbyCard[]>([
     y: 0.95,
     z: 3,
   },
-])
+]
+
+const cards = ref(
+  defaultCards.map((card, index) => (isMobile ? { ...card, ...mobilePositions[index] } : card)),
+)
 
 const playmatRef = ref<HTMLElement | null>(null)
 const draggedCard = ref<HobbyCard | null>(null)
@@ -92,7 +104,11 @@ function stopDrag() {
   width: 100%;
   height: var(--playmat-height);
   overflow: hidden;
-  background: radial-gradient(circle at center, var(--color-playmat-light), var(--color-playmat-dark));
+  background: radial-gradient(
+    circle at center,
+    var(--color-playmat-light),
+    var(--color-playmat-dark)
+  );
   border: var(--border-width) dashed var(--color-highlight);
   border-radius: var(--radius);
 }
@@ -139,8 +155,13 @@ function stopDrag() {
 
 @media (max-width: 768px) {
   .playmat {
-    --hobby-card-height: 300px;
-    --playmat-height: 760px;
+    --hobby-card-width: min(300px, 80%);
+    --hobby-card-height: 240px;
+    --playmat-height: 800px;
+  }
+
+  .card-inner {
+    padding: var(--space-s);
   }
 }
 

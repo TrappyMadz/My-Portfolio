@@ -61,13 +61,16 @@ const links = [
     position: static;
   }
 
-  .nav-container,
-  .nav-links {
+  .nav-container {
     justify-content: center;
   }
 
   .nav-links {
-    gap: var(--space-s) var(--space-m);
+    width: 100%;
+    flex-wrap: nowrap;
+    justify-content: space-evenly;
+    gap: var(--space-xs);
+    font-size: var(--font-size-nav-mobile);
   }
 }
 

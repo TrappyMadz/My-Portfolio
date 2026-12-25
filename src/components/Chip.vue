@@ -2,20 +2,13 @@
 defineProps<{
   text: string
   clickable?: boolean
-  active?: boolean
 }>()
 
 const emit = defineEmits<{ (e: 'click'): void }>()
 </script>
 
 <template>
-  <button
-    v-if="clickable"
-    type="button"
-    :class="['chip', 'clickable', { active }]"
-    :aria-pressed="active"
-    @click="emit('click')"
-  >
+  <button v-if="clickable" type="button" class="chip clickable" @click="emit('click')">
     {{ text }}
   </button>
   <span v-else class="chip">{{ text }}</span>
@@ -46,11 +39,5 @@ const emit = defineEmits<{ (e: 'click'): void }>()
 .clickable:hover {
   transform: var(--transform-chip-hover);
   background-color: var(--color-accent);
-}
-
-.clickable.active {
-  border-color: var(--color-white);
-  background-color: var(--color-highlight);
-  color: var(--color-text);
 }
 </style>

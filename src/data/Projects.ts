@@ -16,6 +16,31 @@ const previews = import.meta.env.BASE_URL + 'projectsPreviews/'
 
 export const Projects: Project[] = [
   {
+    name: 'NotiChess',
+    image: previews + 'notichess/0.png',
+    summary:
+      "App d'échecs de NotiPro, en ligne et en développement. Ma part, sur PC : ouvertures, bases, analyse, tournois, synchro cloud.",
+    skills: [Skills.tauri, Skills.react, Skills.ts, Skills.rust, Skills.aws],
+    demo: 'https://notichess.com/fr/',
+    featured: true,
+  },
+  {
+    name: 'NotiCours',
+    image: previews + 'noticours/0.png',
+    summary:
+      'App de micro-learning reprise en stage chez NotiPro (2026), front et back : révision par notification, cartes, performances, console admin.',
+    skills: [
+      Skills.flutter,
+      Skills.kotlin,
+      Skills.rust,
+      Skills.redis,
+      Skills.postgresql,
+      Skills.docker,
+      Skills.aws,
+    ],
+    featured: true,
+  },
+  {
     name: 'RAG Multimodal',
     image: previews + 'rag_question_llm/0.png',
     summary:
@@ -46,56 +71,6 @@ export const Projects: Project[] = [
       Skills.css,
     ],
     code: 'https://github.com/TrappyMadz/RestaurantManagementWebApp',
-    featured: true,
-  },
-  {
-    name: 'Be careful man !',
-    image: previews + 'Be-careful-man-/0.png',
-    summary:
-      "Game Jam : enchaîner 5 mini-jeux aléatoires à la souris en moins de 30 secondes. J'ai fait toute la programmation.",
-    skills: [Skills.unity, Skills.csharp, Skills.gameDesign, Skills.prototyping],
-    code: 'https://github.com/TrappyMadz/Be-careful-man-',
-    demo: 'https://trappymadz.itch.io/be-careful',
-    featured: true,
-  },
-  {
-    name: 'NotiCours',
-    image: previews + 'noticours/0.png',
-    summary:
-      'App de micro-learning reprise en stage chez NotiPro (2026), front et back : révision par notification, cartes, performances, console admin.',
-    skills: [
-      Skills.flutter,
-      Skills.kotlin,
-      Skills.rust,
-      Skills.redis,
-      Skills.postgresql,
-      Skills.docker,
-      Skills.aws,
-    ],
-  },
-  {
-    name: 'Pocket Racer',
-    image: previews + 'pocket-racer/0.png',
-    summary:
-      "Course de voitures miniatures dans une chambre d'enfant (HEPL, 2025) : modes collecte et chrono, éclairage et matériaux.",
-    skills: [Skills.unreal, Skills.blueprints, Skills.gameDesign],
-    demo: 'https://trappymadz.itch.io/pocket-racer',
-  },
-  {
-    name: 'Shaders sous Unreal',
-    image: previews + 'shaders/0.png',
-    summary:
-      'Cours de shaders (HEPL, 2025) : cinq matériaux paramétrables, dont une eau stylisée, une neige à creuser et un intérieur en cubemap.',
-    skills: [Skills.shaders, Skills.unreal],
-    demo: 'https://www.artstation.com/trappymadz',
-  },
-  {
-    name: 'Diorama stylisé',
-    image: previews + 'diorama/0.png',
-    summary:
-      "Cours de 3D (HEPL, 2025) : un portail de sanctuaire d'après une référence, de la sculpture jusqu'au texturing.",
-    skills: [Skills.blender, Skills.substance],
-    demo: 'https://www.artstation.com/artwork/5Wqmo1',
   },
   {
     name: "Jeu d'échecs en réseau",
@@ -221,6 +196,31 @@ export const Projects: Project[] = [
     code: 'https://github.com/TrappyMadz/C-blackJackGame',
   },
   {
+    name: 'Lecteur de musique',
+    image: previews + 'music-player/0.png',
+    summary:
+      'Petit lecteur audio en JavaFX : lecture, pause, retour au début et volume, pour découvrir les modules multimédias de Java.',
+    skills: [Skills.javafx, Skills.java],
+    code: 'https://github.com/TrappyMadz/MusicPlayer',
+  },
+  {
+    name: 'Be careful man !',
+    image: previews + 'Be-careful-man-/0.png',
+    summary:
+      "Game Jam : enchaîner 5 mini-jeux aléatoires à la souris en moins de 30 secondes. J'ai fait toute la programmation.",
+    skills: [Skills.unity, Skills.csharp, Skills.gameDesign, Skills.prototyping],
+    code: 'https://github.com/TrappyMadz/Be-careful-man-',
+    demo: 'https://trappymadz.itch.io/be-careful',
+  },
+  {
+    name: 'Pocket Racer',
+    image: previews + 'pocket-racer/0.png',
+    summary:
+      "Course de voitures miniatures dans une chambre d'enfant (HEPL, 2025) : modes collecte et chrono, éclairage et matériaux.",
+    skills: [Skills.unreal, Skills.blueprints, Skills.gameDesign],
+    demo: 'https://trappymadz.itch.io/pocket-racer',
+  },
+  {
     name: 'One Sword',
     image: previews + 'one-sword/0.png',
     summary:
@@ -253,11 +253,19 @@ export const Projects: Project[] = [
     code: 'https://github.com/TrappyMadz/PokemonTamagotchi',
   },
   {
-    name: 'Lecteur de musique',
-    image: previews + 'music-player/0.png',
+    name: 'Shaders sous Unreal',
+    image: previews + 'shaders/0.png',
     summary:
-      'Petit lecteur audio en JavaFX : lecture, pause, retour au début et volume, pour découvrir les modules multimédias de Java.',
-    skills: [Skills.javafx, Skills.java],
-    code: 'https://github.com/TrappyMadz/MusicPlayer',
+      'Cours de shaders (HEPL, 2025) : cinq matériaux paramétrables, dont une eau stylisée, une neige à creuser et un intérieur en cubemap.',
+    skills: [Skills.shaders, Skills.unreal],
+    demo: 'https://www.artstation.com/trappymadz',
+  },
+  {
+    name: 'Diorama stylisé',
+    image: previews + 'diorama/0.png',
+    summary:
+      "Cours de 3D (HEPL, 2025) : un portail de sanctuaire d'après une référence, de la sculpture jusqu'au texturing.",
+    skills: [Skills.blender, Skills.substance],
+    demo: 'https://www.artstation.com/artwork/5Wqmo1',
   },
 ]
