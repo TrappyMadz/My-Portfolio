@@ -75,8 +75,16 @@ export const Skills = {
     name: 'Linux',
     type: Type.INFRA,
   },
+  shaders: {
+    name: 'Shaders',
+    type: Type.ART,
+  },
+  substance: {
+    name: 'Substance Painter',
+    type: Type.ART,
+  },
   blender: {
-    name: 'Modélisation 3D (Blender)',
+    name: 'Blender',
     type: Type.ART,
   },
   angular: {
@@ -126,10 +134,6 @@ export const Skills = {
   c: {
     name: 'C',
     type: Type.BACKEND,
-  },
-  ajax: {
-    name: 'AJAX',
-    type: Type.FRONTEND,
   },
   javafx: {
     name: 'JavaFX',

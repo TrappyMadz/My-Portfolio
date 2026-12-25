@@ -2,7 +2,7 @@
 import { Projects } from '@/data/Projects'
 import { ref } from 'vue'
 import MyButton from './MyButton.vue'
-import ProjectCard from './ProjectCard.vue'
+import ProjectList from './ProjectList.vue'
 
 const isExpanded = ref(false)
 const featuredProjects = Projects.filter((project) => project.featured)
@@ -10,13 +10,7 @@ const otherProjects = Projects.filter((project) => !project.featured)
 </script>
 
 <template>
-  <div class="cards">
-    <ProjectCard
-      v-for="project in featuredProjects"
-      :key="project.name"
-      :project="project"
-    ></ProjectCard>
-  </div>
+  <ProjectList :projects="featuredProjects"></ProjectList>
 
   <MyButton
     class="toggle"
@@ -28,26 +22,12 @@ const otherProjects = Projects.filter((project) => !project.featured)
 
   <div :class="['drawer', { open: isExpanded }]" :inert="!isExpanded">
     <div class="drawer-content">
-      <div class="cards">
-        <ProjectCard
-          v-for="project in otherProjects"
-          :key="project.name"
-          :project="project"
-        ></ProjectCard>
-      </div>
+      <ProjectList :projects="otherProjects"></ProjectList>
     </div>
   </div>
 </template>
 
 <style scoped>
-.cards {
-  width: 100%;
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-around;
-  gap: var(--space-xl);
-}
-
 .toggle {
   width: min(var(--wide-button-width), 100%);
 }
