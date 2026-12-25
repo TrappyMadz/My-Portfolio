@@ -1,27 +1,23 @@
 <script setup lang="ts">
-import { RouterLink } from 'vue-router'
-
-const props = defineProps<{
-  text: String
+defineProps<{
+  text: string
 }>()
 </script>
 
 <template>
-  <span id="chip">{{ props.text }}</span>
+  <span class="chip">{{ text }}</span>
 </template>
 
 <style scoped>
-#chip {
-  padding: 5px;
-  border-radius: 100px;
-
-  font-family: 'Google Sans Code', monospace;
-  font-weight: 400;
-  font-style: normal;
-
-  display: flex;
-  justify-content: center;
+.chip {
+  display: inline-flex;
   align-items: center;
+  justify-content: center;
+  padding: var(--space-xs) var(--space-s);
+  border-radius: var(--radius-pill);
+  background-color: var(--color-white);
+  color: var(--color-text-dark);
+  font-family: var(--font-main);
   text-align: center;
 }
 </style>

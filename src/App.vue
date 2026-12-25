@@ -1,35 +1,8 @@
 <script setup lang="ts">
 import Header from './components/Header.vue'
-import MyButton from './components/MyButton.vue'
 </script>
 
 <template>
-  <Header id="header"></Header>
+  <Header></Header>
   <RouterView></RouterView>
 </template>
-
-<style>
-@import url('https://fonts.googleapis.com/css2?family=Google+Sans+Code:ital,wght@0,300..800;1,300..800&display=swap');
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
-body {
-  width: 100%;
-  min-height: 100vh;
-}
-#app {
-  min-height: 100dvh;
-  min-width: 100dvw;
-  background-color: #4b2861;
-  background-size: cover;
-  background-position: center;
-  color: white;
-  margin: 0;
-}
-
-#header {
-  position: fixed;
-}
-</style>

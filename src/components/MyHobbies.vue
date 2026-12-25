@@ -1,7 +1,6 @@
 <script setup lang="ts">
-import { ref, onUnmounted } from 'vue'
+import { ref } from 'vue'
 
-// 1. Définition du type pour nos cartes
 interface HobbyCard {
   id: number
   title: string
@@ -11,203 +10,143 @@ interface HobbyCard {
   z: number
 }
 
-// 2. Les données de tes loisirs
 const cards = ref<HobbyCard[]>([
-  {
-    id: 1,
-    title: 'Jeux de sociétés',
-    desc: 'en équipe',
-    x: 50, // Position de départ X
-    y: 50, // Position de départ Y
-    z: 1   // Ordre d'empilement
-  },
-  {
-    id: 2,
-    title: 'Jeux vidéos',
-    desc: 'Stratégie / Réflexion',
-    x: 400,
-    y: 80,
-    z: 2
-  },
+  { id: 1, title: 'Jeux de société', desc: 'En équipe', x: 0.05, y: 0.15, z: 1 },
+  { id: 2, title: 'Jeux vidéo', desc: 'Stratégie et réflexion', x: 0.5, y: 0.3, z: 2 },
   {
     id: 3,
     title: 'Jeux de cartes',
-    desc: 'Première place dans un tournois local pour le jeu de cartes “Pokémon” en 2023 / Participation aux régionaux 2022 de “Yu-Gi-Oh!”',
-    x: 200,
-    y: 250,
-    z: 3
-  }
+    desc: 'Première place dans un tournoi local du jeu de cartes « Pokémon » en 2023, participation aux régionaux 2022 de « Yu-Gi-Oh! »',
+    x: 0.25,
+    y: 0.95,
+    z: 3,
+  },
 ])
 
-// 3. Variables d'état pour le Drag & Drop
 const playmatRef = ref<HTMLElement | null>(null)
-const draggedCardId = ref<number | null>(null)
-const topZIndex = ref(3) // Garde en mémoire le z-index le plus haut
-const dragOffset = ref({ x: 0, y: 0 })
+const draggedCard = ref<HobbyCard | null>(null)
+const topZIndex = ref(cards.value.length)
+const dragOffset = { x: 0, y: 0 }
 
-// 4. La logique de saisie (Grab)
-const startDrag = (event: MouseEvent, card: HobbyCard) => {
-  event.preventDefault() // Empêche la sélection de texte accidentelle
-  
-  draggedCardId.value = card.id
-  
-  // La carte cliquée passe tout au-dessus
-  topZIndex.value++
-  card.z = topZIndex.value
+function clamp(value: number) {
+  return Math.min(Math.max(value, 0), 1)
+}
 
-  // Calcule l'endroit exact où la souris a cliqué DANS la carte
+function startDrag(event: PointerEvent, card: HobbyCard) {
   const target = event.currentTarget as HTMLElement
   const rect = target.getBoundingClientRect()
-  dragOffset.value = {
-    x: event.clientX - rect.left,
-    y: event.clientY - rect.top
-  }
-
-  // On écoute le mouvement sur tout le document pour ne pas "perdre" la carte si on bouge trop vite
-  document.addEventListener('mousemove', onDrag)
-  document.addEventListener('mouseup', stopDrag)
+  target.setPointerCapture(event.pointerId)
+  dragOffset.x = event.clientX - rect.left
+  dragOffset.y = event.clientY - rect.top
+  topZIndex.value++
+  card.z = topZIndex.value
+  draggedCard.value = card
 }
 
-// 5. La logique de déplacement (Drag)
-const onDrag = (event: MouseEvent) => {
-  if (draggedCardId.value === null || !playmatRef.value) return
-
-  const card = cards.value.find(c => c.id === draggedCardId.value)
-  if (card) {
-    // Récupère la position du tapis par rapport à l'écran
-    const matRect = playmatRef.value.getBoundingClientRect()
-    
-    // Met à jour la position de la carte (souris - position du tapis - offset du clic interne)
-    card.x = event.clientX - matRect.left - dragOffset.value.x
-    card.y = event.clientY - matRect.top - dragOffset.value.y
-  }
+function onDrag(event: PointerEvent) {
+  if (!draggedCard.value || !playmatRef.value) return
+  const mat = playmatRef.value.getBoundingClientRect()
+  const cardRect = (event.currentTarget as HTMLElement).getBoundingClientRect()
+  const freeWidth = mat.width - cardRect.width
+  const freeHeight = mat.height - cardRect.height
+  draggedCard.value.x = clamp((event.clientX - mat.left - dragOffset.x) / freeWidth)
+  draggedCard.value.y = clamp((event.clientY - mat.top - dragOffset.y) / freeHeight)
 }
 
-// 6. La logique de relâchement (Drop)
-const stopDrag = () => {
-  draggedCardId.value = null
-  document.removeEventListener('mousemove', onDrag)
-  document.removeEventListener('mouseup', stopDrag)
+function stopDrag() {
+  draggedCard.value = null
 }
-
-// Nettoyage de sécurité si le composant est détruit pendant un drag
-onUnmounted(() => {
-  document.removeEventListener('mousemove', onDrag)
-  document.removeEventListener('mouseup', stopDrag)
-})
 </script>
 
 <template>
-  <section class="hobbies-section">
-    
-    <div class="playmat" ref="playmatRef">
-      
-      <div
-        v-for="card in cards"
-        :key="card.id"
-        class="dragg-card"
-        :class="{ 'is-dragging': draggedCardId === card.id }"
-        :style="{
-          left: `${card.x}px`,
-          top: `${card.y}px`,
-          zIndex: card.z
-        }"
-        @mousedown="startDrag($event, card)"
-      >
-        <div class="card-inner">
-          <h3 class="card-title">{{ card.title }}</h3>
-          <p class="card-desc">{{ card.desc }}</p>
-        </div>
+  <div ref="playmatRef" class="playmat">
+    <div
+      v-for="card in cards"
+      :key="card.id"
+      :class="['hobby-card', { dragging: draggedCard === card }]"
+      :style="{
+        left: `calc((100% - var(--hobby-card-width)) * ${card.x})`,
+        top: `calc((100% - var(--hobby-card-height)) * ${card.y})`,
+        zIndex: card.z,
+      }"
+      @pointerdown="startDrag($event, card)"
+      @pointermove="onDrag"
+      @pointerup="stopDrag"
+      @pointercancel="stopDrag"
+    >
+      <div class="card-inner">
+        <h3 class="card-title">{{ card.title }}</h3>
+        <p class="card-desc">{{ card.desc }}</p>
       </div>
-      
     </div>
-  </section>
+  </div>
 </template>
 
 <style scoped>
-.hobbies-section {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  padding: 40px 20px;
-}
-
-h2 {
-  font-family: 'Google Sans Code', monospace;
-  color: white;
-  margin-bottom: 30px;
-}
-
-/* --- Le Tapis de Jeu --- */
 .playmat {
+  --hobby-card-width: min(300px, 75%);
+  --hobby-card-height: 350px;
+  --playmat-height: 600px;
 
-  width: 80dvw;
-  height: 600px; /* Assez grand pour balader les cartes */
-  background: radial-gradient(circle at center, #3b2354 0%, #1f112e 100%);
-  border: 2px dashed rgba(168, 85, 247, 0.5);
-  border-radius: 12px;
   position: relative;
-  overflow: hidden; /* Empêche les cartes de sortir du tapis visuellement */
-  box-shadow: inset 0 0 50px rgba(0, 0, 0, 0.5);
+  width: 100%;
+  height: var(--playmat-height);
+  overflow: hidden;
+  background: radial-gradient(circle at center, var(--color-playmat-light), var(--color-playmat-dark));
+  border: var(--border-width) dashed var(--color-highlight);
+  border-radius: var(--radius);
 }
 
-/* --- La Carte --- */
-.dragg-card {
+.hobby-card {
   position: absolute;
-  width: 300px;
-  height: 350px;
-  /* Style inspiré de tes captures d'écran : bordure grise 3D */
-  background-color: #c7c7c7;;
-  padding: 8px;
-  border-radius: 10px;
-  box-shadow: 
-    4px 4px 10px rgba(0, 0, 0, 0.5),
-    inset -2px -2px 6px rgba(0, 0, 0, 0.4),
-    inset 2px 2px 6px rgba(255, 255, 255, 0.4);
+  width: var(--hobby-card-width);
+  height: var(--hobby-card-height);
+  padding: var(--space-s);
+  background-color: var(--color-frame);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-card);
   cursor: grab;
-  user-select: none; /* Empêche de surligner le texte en glissant */
-  transition: transform 0.1s ease, box-shadow 0.2s ease;
-  
+  user-select: none;
+  touch-action: none;
+  transition: transform var(--transition);
 }
 
-/* Le fond violet à l'intérieur de la carte */
+.hobby-card.dragging {
+  cursor: grabbing;
+  transform: var(--transform-drag);
+  box-shadow: var(--shadow-card-hover);
+}
+
 .card-inner {
-  background-color: #795f8a;
-  border: 2px solid #2d1b42;
-  padding: 20px;
-  min-height: 100%;
+  height: 100%;
+  padding: var(--space-m);
   display: flex;
   flex-direction: column;
   align-items: center;
   text-align: center;
+  background-color: var(--color-card);
+  border: var(--border-width) solid var(--color-background-dark);
 }
 
 .card-title {
-  margin: 0 0 15px 0;
-  color: #000000;
-  font-family: monospace;
-  font-size: 1.3rem;
-  font-weight: bold;
-  border-bottom: 2px solid rgba(0, 0, 0, 0.2);
-  padding-bottom: 5px;
   width: 100%;
+  margin-bottom: var(--space-m);
+  padding-bottom: var(--space-xs);
+  border-bottom: var(--border-width) solid var(--color-background-dark);
+  color: var(--color-text-dark);
+  font-size: var(--font-size-card-title);
+}
+
+@media (max-width: 768px) {
+  .playmat {
+    --hobby-card-height: 300px;
+    --playmat-height: 760px;
+  }
 }
 
 .card-desc {
-  margin: 0;
-  color: #1a1a1a;
-  font-family: monospace;
-  font-size: 0.95rem;
-  line-height: 1.4;
-}
-
-/* --- L'état "Pendant le Drag" --- */
-.dragg-card.is-dragging {
-  cursor: grabbing;
-  transform: scale(1.05) rotate(2deg); /* Petit effet de soulèvement */
-  box-shadow: 
-    15px 15px 25px rgba(0, 0, 0, 0.6),
-    inset -2px -2px 6px rgba(0, 0, 0, 0.4),
-    inset 2px 2px 6px rgba(255, 255, 255, 0.4);
+  color: var(--color-text-dark);
+  font-size: var(--font-size-small);
+  line-height: var(--line-height-text);
 }
 </style>

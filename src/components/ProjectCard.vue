@@ -1,125 +1,127 @@
 <script setup lang="ts">
-import type { Skill } from '@/data/Skills'
-import MyButton from './MyButton.vue'
-import { Projects } from '@/data/Projects'
+import { MAIN_SKILLS_COUNT, type Project } from '@/data/Projects'
 import Chip from './Chip.vue'
+import MyButton from './MyButton.vue'
 
-const props = defineProps<{
-  projectId: number
+defineProps<{
+  project: Project
 }>()
-
-// Fonction pour rediriger l'utilisateur vers le lien GitHub
-const openProjectLink = () => {
-  const url = Projects[props.projectId]?.gitLink 
-  if (url) {
-    window.open(url, '_blank', 'noopener,noreferrer')
-  }
-}
 </script>
 
 <template>
-  <div id="card" @click="openProjectLink">
-    <h2
-      id="title"
-      class="text"
-      :style="{ fontSize: (Projects[projectId]?.name?.length ?? 0) > 25 ? '1rem' : '1.5rem' }"
-    >
-      {{ Projects[projectId]?.name }}
-    </h2>
-    <img
-      class="text"
-      :src="Projects[projectId]?.imgPath?.toString()"
-      :alt="Projects[projectId]?.name + ' hero image'"
-    />
-    <div class="text" id="desc">
-      <p>{{ Projects[projectId]?.summary }}</p>
+  <article class="card">
+    <h3 class="title block">{{ project.name }}</h3>
+    <div class="preview">
+      <img v-if="project.image" :src="project.image" :alt="project.name" loading="lazy" />
+      <span v-else class="placeholder">> {{ project.skills[0]?.name }}</span>
     </div>
-
-    <div id="skills">
+    <p class="summary block">{{ project.summary }}</p>
+    <div class="skills">
       <p>Compétences principales :</p>
-      <div id="chips">
+      <div class="chips">
         <Chip
-          class="chip"
-          :text="Projects[projectId]?.skills[0]?.name?.toString() ?? 'Compétence inconnue'"
-          color="#C197DB"
-        ></Chip>
-        |
-        <Chip
-          class="chip"
-          :text="Projects[projectId]?.skills[1]?.name?.toString() ?? 'Compétence inconnue'"
+          v-for="skill in project.skills.slice(0, MAIN_SKILLS_COUNT)"
+          :key="skill.name"
+          :text="skill.name"
         ></Chip>
       </div>
     </div>
-  </div>
+    <div v-if="project.code || project.demo" class="links">
+      <MyButton v-if="project.code" text="Code" :href="project.code"></MyButton>
+      <MyButton v-if="project.demo" text="Voir le projet" :href="project.demo"></MyButton>
+    </div>
+  </article>
 </template>
 
 <style scoped>
-#card {
-  background-color: #795f8a;
-  width: 400px;
-  height: 500px;
-  box-shadow: 10px 10px 5px 0px rgba(0, 0, 0, 0.75);
-  border: 20px outset #c7c7c7;
-  border-radius: 10px;
-  transition: 0.1s ease-in-out;
+.card {
+  width: var(--card-width);
+  height: var(--card-height);
+  padding-bottom: var(--space-s);
   display: flex;
-  align-items: center;
   flex-direction: column;
-  gap: 15px;
-  container-type: inline-size;
-}
-
-#card:hover {
-  transform: rotate(1deg) scale(1.03);
-  box-shadow: 10px 10px 15px 0px rgba(0, 0, 0, 0.75);
-  cursor: pointer;
-}
-
-#title {
-  min-height: 40px;
-  margin-top: 20px;
-  text-align: center;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  padding: 5px;
-  max-width: 100%;
-}
-
-.text {
-  background-color: #c197db;
-  border-radius: 3px;
-  width: 95%;
-  color: black;
-}
-
-img {
-  background-color: #c197db;
-  border-radius: 3px;
-  color: black;
-  border: 5px #c7c7c7 solid;
-  width: 400px;
-  width: auto;
-  max-height: 35%;
-}
-
-#skills {
-  margin-top: auto;
-  margin-bottom: 10px;
-}
-
-#desc {
-  height: 100%;
-  padding: 5px;
-}
-
-#skills {
-  text-align: center;
-}
-
-#chips {
-  display: flex;
-  justify-content: space-around;
   align-items: center;
+  gap: var(--space-m);
+  background-color: var(--color-card);
+  border: var(--card-frame-width) outset var(--color-frame);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-card);
+  color: var(--color-text);
+  transition: transform var(--transition-fast);
+}
+
+.card:hover {
+  transform: var(--transform-hover);
+  box-shadow: var(--shadow-card-hover);
+}
+
+.block {
+  width: var(--card-inner-width);
+  padding: var(--space-xs);
+  background-color: var(--color-card-light);
+  border-radius: var(--radius-small);
+  color: var(--color-text-dark);
+}
+
+.title {
+  min-height: calc(var(--title-lines) * var(--line-height-title) * 1em + 2 * var(--space-xs));
+  margin-top: var(--space-m);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  font-size: var(--font-size-card-title);
+  line-height: var(--line-height-title);
+}
+
+.preview {
+  width: var(--card-inner-width);
+  aspect-ratio: var(--preview-ratio);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: var(--space-xs) solid var(--color-frame);
+  border-radius: var(--radius-small);
+  background-color: var(--color-background-dark);
+  overflow: hidden;
+}
+
+.preview img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.placeholder {
+  color: var(--color-accent);
+  font-size: var(--font-size-card-title);
+}
+
+.summary {
+  height: calc(var(--summary-lines) * var(--line-height-text) * 1em + 2 * var(--space-xs));
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: var(--summary-lines);
+  line-clamp: var(--summary-lines);
+  overflow: hidden;
+  line-height: var(--line-height-text);
+}
+
+.skills {
+  text-align: center;
+}
+
+.chips {
+  margin-top: var(--space-xs);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-s);
+}
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-s);
 }
 </style>
