@@ -12,14 +12,13 @@ import { Experiences, Formations } from '@/data/Timeline'
 <template>
   <main>
     <section id="hero">
-      <h1>> Hello world ! Je suis Simon.</h1>
+      <h1>> Hello world !</h1>
       <div class="about">
         <img class="avatar" src="/src/assets/profile.png" alt="Mon avatar" />
         <p>
-          Ingénieur logiciel diplômé de CY Tech, je travaille chez NotiPro comme ingénieur R&D IA,
-          après y avoir fait mon stage de fin d'études. J'y développe des applications mobiles,
-          desktop et cloud, avec une préférence pour le front et l'UI/UX. À côté, je crée de petits
-          jeux vidéo.
+          Après un diplôme d'ingénieur à CY Tech et un stage de fin d'études chez NotiPro, j'y
+          travaille maintenant en R&D IA. Je développe des applications mobiles, desktop et cloud,
+          avec une préférence pour le front et l'UI/UX. À côté, je crée de petits jeux vidéo.
         </p>
       </div>
       <MyButton class="next" text="En savoir plus ↓" where-to-go="projects"></MyButton>

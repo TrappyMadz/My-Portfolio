@@ -10,7 +10,6 @@ const form = reactive({
 })
 
 const profiles = [
-  { name: 'LinkedIn', url: 'https://www.linkedin.com/in/simon-charrier-ab96072a2/' },
   { name: 'GitHub', url: 'https://github.com/TrappyMadz' },
   { name: 'itch.io', url: 'https://trappymadz.itch.io/' },
   { name: 'ArtStation', url: 'https://www.artstation.com/trappymadz' },

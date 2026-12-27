@@ -7,17 +7,17 @@ export interface TimelineEntry {
 
 export const Experiences: TimelineEntry[] = [
   {
-    title: 'NotiPro, ingénieur R&D IA (CDI)',
+    title: 'NotiPro, R&D IA (CDI)',
     place: 'Pau',
     description:
       "Développement de NotiChess, application d'entraînement aux échecs utilisée par plus de 500 joueurs réguliers : module d'ouvertures en Tauri, React et TypeScript. Infrastructure AWS en code (CDK), gestion des droits IAM et encadrement d'un alternant.",
     date: "Octobre 2026 - aujourd'hui",
   },
   {
-    title: 'NotiPro, stage ingénieur logiciel',
+    title: 'NotiPro, stage en ingénierie logicielle',
     place: 'Pau',
     description:
-      "Conception des notifications interactives de NotiCours, application Flutter de micro-learning : réviser une carte directement depuis la notification (Kotlin natif, Firebase). Back-end Rust, cache Redis et audit de performance.",
+      'Conception des notifications interactives de NotiCours, application Flutter de micro-learning : réviser une carte directement depuis la notification (Kotlin natif, Firebase). Back-end Rust, cache Redis et audit de performance.',
     date: 'Avril - Octobre 2026',
   },
   {
